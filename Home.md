@@ -1,34 +1,17 @@
 # KOAssistant Wiki
 
-Welcome to the KOAssistant community wiki. This is the place for practical guides, tips, and walkthroughs — written by users, for users. Please contribute if you are able.
+Practical guides and walkthroughs — written by users, for users.
 
-The [README](https://github.com/zeeyado/koassistant.koplugin#readme) has all the details, but it's long. This wiki should break things into short, focused pages so you can find what you need fast.
-
-## Getting Started
-
-- [[Getting Started]] — Install, add an API key, first prompt 
-- [[Privacy Settings]] — What data is shared and how to control it
-
-## Feature Guides
-
-- [[Using X-Ray]] — Generate and browse a reference guide for your book
-- _More pages welcome — see [[Contributing to this Wiki]]_
-
-## Tips & Troubleshooting
-
-- _Coming soon — contributions welcome_
+The [README](https://github.com/zeeyado/koassistant.koplugin#readme) is the full reference. This wiki is for short, focused guides to help you get started and discover features.
 
 ## Other Languages
 
-This wiki is multilingual. Pages are available in English by default. Translated pages use a language suffix (e.g., `Getting-Started-FR`, `Using-X-Ray-AR`).
+Translated pages use a language suffix (e.g., `Getting-Started-FR`, `Using-X-Ray-AR`). See [[Contributing to this Wiki#translations]].
 
-If you'd like to contribute a translation, see [[Contributing to this Wiki#translations]].
+## Contributing
 
-_Translated pages will be linked here as they're created._
+Help improve this wiki! See [[Contributing to this Wiki]] for what we need, translation guidelines, and how to edit.
 
-## Quick Links
+## Links
 
-- [README (full reference)](https://github.com/zeeyado/koassistant.koplugin#readme)
-- [Releases](https://github.com/zeeyado/koassistant.koplugin/releases)
-- [Issues](https://github.com/zeeyado/koassistant.koplugin/issues)
-- [Discussions](https://github.com/zeeyado/koassistant.koplugin/discussions)
+[README](https://github.com/zeeyado/koassistant.koplugin#readme) · [Releases](https://github.com/zeeyado/koassistant.koplugin/releases) · [Issues](https://github.com/zeeyado/koassistant.koplugin/issues) · [Discussions](https://github.com/zeeyado/koassistant.koplugin/discussions)
