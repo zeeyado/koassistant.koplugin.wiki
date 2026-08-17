@@ -27,7 +27,7 @@ E-reader UIs are hard to describe in text. Even a single annotated screenshot sh
 
 ## Translations
 
-KOAssistant supports 20 UI languages and 47 AI languages — many of our users don't read English comfortably. Wiki pages in other languages are very welcome.
+KOAssistant supports 26 UI languages and 47 AI languages — many of our users don't read English comfortably. Wiki pages in other languages are very welcome.
 
 **How to name translated pages:** Add a language suffix, e.g. `Getting-Started-FR`, `Getting-Started-AR`, `Getting-Started-ZH`. The Home page will link to available translations.
 

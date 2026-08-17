@@ -10,7 +10,8 @@ Extract it to your KOReader plugins folder:
 
 | Platform | Path |
 |----------|------|
-| Kobo/Kindle | `/mnt/onboard/.adds/koreader/plugins/` |
+| Kobo | `/mnt/onboard/.adds/koreader/plugins/` |
+| Kindle | `koreader/plugins/` (the koreader folder at the USB drive root, i.e. `/mnt/us/koreader/plugins/`) |
 | Android | `/sdcard/koreader/plugins/` |
 | macOS | `~/Library/Application Support/koreader/plugins/` |
 | Linux | `~/.config/koreader/plugins/` |
@@ -27,13 +28,13 @@ You need an API key from at least one AI provider. Some options:
 
 | Provider | Free tier? | Where to get a key |
 |----------|-----------|-------------------|
-| Gemini | Yes (generous) | [aistudio.google.com](https://aistudio.google.com/) |
+| Gemini | Yes (Flash models) | [aistudio.google.com](https://aistudio.google.com/) |
 | Groq | Yes | [console.groq.com](https://console.groq.com/) |
 | Ollama | Free (local) | [ollama.com](https://ollama.com/) — runs on your computer |
 | Anthropic | No (pay per use) | [console.anthropic.com](https://console.anthropic.com/) |
 | OpenAI | No (pay per use) | [platform.openai.com](https://platform.openai.com/) |
 
-There are 18 built-in providers total — see the [README](https://github.com/zeeyado/koassistant.koplugin#supported-providers--settings) for the full list.
+There are 28 built-in providers total — see the [README](https://github.com/zeeyado/koassistant.koplugin#supported-providers--settings) for the full list.
 
 ## 3. Add Your Key and Restart
 
@@ -44,14 +45,14 @@ There are 18 built-in providers total — see the [README](https://github.com/ze
 
 ## 4. Try It Out
 
-**Highlight something** in a book → tap **KOAssistant** in the popup → pick an action like **Explain** or **ELI5**.
+**Highlight something** in a book → in the highlight popup, tap a KOAssistant action like **Explain (KOA)** or **Translate (KOA)**.
 
 That's it — you're up and running.
 
 ## What Next?
 
 - **Set up gestures** for quick access — the Setup Wizard offers to do this, or see [[Getting Started#quick-access]] below
-- **Configure privacy settings** if you want features that use your highlights, annotations, or book text — see [[Privacy Settings]]
+- **Configure privacy settings** if you want features that use your highlights, annotations, or book text — see the [Privacy & Data section of the README](https://github.com/zeeyado/koassistant.koplugin#privacy--data)
 - **Explore X-Ray** to generate a browsable reference guide for your book — see [[Using X-Ray]]
 
 ## Quick Access
