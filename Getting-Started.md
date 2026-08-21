@@ -33,13 +33,14 @@ You need an API key from at least one AI provider. Some options:
 | Ollama | Free (local) | [ollama.com](https://ollama.com/) — runs on your computer |
 | Anthropic | No (pay per use) | [console.anthropic.com](https://console.anthropic.com/) |
 | OpenAI | No (pay per use) | [platform.openai.com](https://platform.openai.com/) |
+| OpenAI Subscription | Uses your ChatGPT plan, no key | Connect from **API Keys & Auth → OpenAI Subscription** |
 
-There are 28 built-in providers total — see the [README](https://github.com/zeeyado/koassistant.koplugin#supported-providers--settings) for the full list.
+There are 29 built-in providers total — see the [README](https://github.com/zeeyado/koassistant.koplugin#supported-providers--settings) for the full list.
 
 ## 3. Add Your Key and Restart
 
 1. Restart KOReader after installing the plugin
-2. Go to **Tools → Page 2 → KOAssistant → API Keys**
+2. Go to **Tools → Page 2 → KOAssistant → API Keys & Auth**
 3. Tap a provider and paste your key
 4. The Setup Wizard will walk you through language, emoji, and gesture setup
 
@@ -59,8 +60,10 @@ That's it — you're up and running.
 
 For the best experience, set up the two quick-access panels:
 
-1. **In the file browser**: Settings → Gesture Manager → pick a gesture (e.g., tap bottom-right corner) → select **KOAssistant: Quick Settings**
-2. **In reader mode** (open any book): Settings → Gesture Manager → pick the **same gesture** → select **KOAssistant: Quick Actions**
+1. **In the file browser**: gear → Taps and gestures → Gesture manager → pick a gesture (e.g., tap bottom-right corner) → select **KOAssistant: Quick Settings**
+2. **In reader mode** (open any book): same path, pick the **same gesture** → select **KOAssistant: Quick Actions**
+
+KOAssistant also has its own **Settings → Menus & Buttons → Gestures → Shortcuts** screen, which lists every KOAssistant action with whatever gesture it currently has and lets you assign or clear them from one place. Changes there apply immediately, no restart.
 
 Now the same tap gives you a settings panel in the file browser and an actions panel while reading.
 
