@@ -1,17 +1,46 @@
 # KOAssistant Wiki
 
-Practical guides and walkthroughs — written by users, for users.
+The reference for [KOAssistant](https://github.com/zeeyado/koassistant.koplugin#readme), the AI assistant plugin for KOReader. Every feature, option and menu path is described here; the README is the short overview and the place to start.
 
-The [README](https://github.com/zeeyado/koassistant.koplugin#readme) is the full reference. This wiki is for short, focused guides to help you get started and discover features.
+This wiki documents KOAssistant <!-- koa-version -->v0.24.0-dev<!-- /koa-version -->. The release you run may lack a few of the newest items; the [release notes](https://github.com/zeeyado/koassistant.koplugin/releases) say what each version added. The pages are kept in the repository's `wiki/` folder and published at every release.
 
-## Other Languages
+## Start here
 
-Translated pages use a language suffix (e.g., `Getting-Started-FR`, `Using-X-Ray-AR`). See [[Contributing to this Wiki#translations]].
+- [Getting Started](Getting-Started): install, add an API key, run your first action.
+- [Setup, Gestures and Panels](Setup-Gestures-and-Panels): the wizard, the two quick panels, gestures and shortcuts.
+- [Privacy and Data](Privacy-and-Data): what is sent to the AI, what is opt-in, and how to control it per book.
 
-## Contributing
+## Using KOAssistant
 
-Help improve this wiki! See [[Contributing to this Wiki]] for what we need, translation guidelines, and how to edit.
+- [Contexts and Chat](Contexts-and-Chat): highlight, book, library and general chats, the input dialog and the chips row.
+- [Chat Windows](Chat-Windows): the response viewer, the minimal popup, view modes, sources and reasoning.
+- [Using X-Ray](Using-X-Ray): the browsable guide to a book, checkpoints, marks in the text, versions.
+- [Book Groups and Series](Book-Groups-and-Series): series and projects, carried entries, linking and AI merges.
+- [Reading Analysis Actions](Reading-Analysis-Actions): recap, summaries, analysis, book info, notes, quizzes.
+- [Research Mode](Research-Mode): papers with a DOI.
+- [Spoiler Protection](Spoiler-Protection): keeping the AI behind your reading position.
+- [Dictionary and Translation](Dictionary-and-Translation): the dictionary popup, bypass modes, translate views.
+- [Book Settings and Book Hub](Book-Settings-and-Book-Hub): per-book settings and the one page per book.
+- [Conversations, Notebooks and Export](Conversations-Notebooks-and-Export): history, notebooks, export, tags, pins.
+- [Artifacts and Caching](Artifacts-and-Caching): saved results, updates, pinned responses, costs.
+- [Image Generation](Image-Generation): a picture from a highlight.
 
-## Links
+## Customization
 
-[README](https://github.com/zeeyado/koassistant.koplugin#readme) · [Releases](https://github.com/zeeyado/koassistant.koplugin/releases) · [Issues](https://github.com/zeeyado/koassistant.koplugin/issues) · [Discussions](https://github.com/zeeyado/koassistant.koplugin/discussions)
+- [Actions and Menus](Actions-and-Menus): manage, tune and create actions; where they appear.
+- [Template Variables](Template-Variables): the placeholders a prompt can use.
+- [Prompts, Behaviors and Domains](Prompts-Behaviors-and-Domains): how the prompt is built and how to shape it.
+- [Languages](Languages): AI languages, translation and dictionary languages, the UI languages.
+
+## Providers and models
+
+- [Providers and Models](Providers-and-Models): the 32 built-in providers, free tiers, subscriptions, custom providers and models.
+- [Reasoning, Web Search and Book Tools](Reasoning-Web-Search-and-Book-Tools): thinking, searching the web, searching the book.
+
+## Reference and support
+
+- [Settings Reference](Settings-Reference): every row of the KOAssistant menu, in menu order.
+- [Backups and Updates](Backups-and-Updates): updating, backing up, restoring, resetting.
+- [Advanced Configuration and Development](Advanced-Configuration-and-Development): configuration files, debugging, the test suite.
+- [Troubleshooting](Troubleshooting): when something does not work.
+- [Contributing](Contributing): issues, pull requests, translations, editing this wiki.
