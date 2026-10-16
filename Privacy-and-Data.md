@@ -46,14 +46,17 @@ It names the action, the provider the request goes to, and every kind of data th
 - **Allow for this book**: sets the book's own value to Allow (Book Settings → Privacy), so this book is never asked again for that kind.
 - **Not for this book** (only when nothing asked is required): the run goes on without those kinds, and the book's own value becomes Never for them. Change it on the book's Privacy screen.
 - **Always allow** replaces "Allow for this book" for the two kinds no book can hold, the book list and your reading habits: it sets the value for all books.
+- A request about no book (an image made outside a book, for instance) has neither "Allow for this book" nor "Not for this book": there is no book to keep the answer.
 - **More…**: opens the book's Privacy screen (or the settings), and asks again when you come back.
 - **Cancel**: nothing is sent.
+
+Generate Image with its prompt writer on (and Illustrate… on an X-Ray entry) sends the text around the passage and X-Ray descriptions to two providers: the one that writes the prompt and the one that draws it, which receives a prompt made from them. Each kind must be allowed for both, and the question names both ("Generate Image will send to Anthropic, to write the prompt, and to OpenAI, to draw it"). Its **Continue without** (in place of Not for this book) makes this picture without them and stores nothing, since a Never for the book's text would also stop its X-Ray updates; see [Image Generation](Image-Generation#the-prompt-writer). A kept image remembers what its prompt carried: drawing that prompt again from the gallery (**Regenerate**, **Regenerate and replace** or **Edit prompt…**) asks the same way for the provider drawing now, and for the prompt writer's provider too when a new Style has it restyle the prompt ("Regenerate will send to Anthropic, to restyle the prompt, and to OpenAI, to draw it"), without Continue without (what a written prompt took from them cannot be taken out), and a Never refuses it ([Image Generation](Image-Generation#the-gallery)).
 
 A required kind (X-Ray's book text, say) on Never is a short refusal that names where the value comes from (this book, all books, or trusted providers) with one button to that screen. A request over several picked books asks once for the set; each book's own value still decides for its data, and books set to Never stay out.
 
 ### Where it is asked
 
-At the moment of need, and nowhere else: when an action starts (from a menu, a gesture, the Quick Actions panel, the highlight menu, the file browser or an input dialog), on the **Run** button of an action's scope and source popup (where the spoiler reminder also sits, so the two are one dialog), when you pick a Scope chip range or turn the Tools chip on and send, when you attach your notebook or chat about it, when you chat about an X-Ray entry whose page lists your highlights, and when a library chat sends your book list. Viewing, browsing and deleting what is already on the device never ask.
+At the moment of need, and nowhere else: when an action starts (from a menu, a gesture, the Quick Actions panel, the highlight menu, the file browser or an input dialog), on the **Run** button of an action's scope and source popup (where the spoiler reminder also sits, so the two are one dialog), when you pick a Scope chip range or turn the Tools chip on and send, when you attach your notebook or chat about it, when you chat about an X-Ray entry whose page lists your highlights, when you generate an image, illustrate an X-Ray entry or draw a kept image's prompt again, and when a library chat sends your book list. Viewing, browsing and deleting what is already on the device never ask.
 
 ### Background features
 
@@ -67,7 +70,7 @@ Automatic X-Ray and checkpoint builds have no moment to ask while you read, so t
 
 | Preset | What it does |
 |--------|--------------|
-| **Preset: Ask about everything** | The default. Each kind is asked for the first time an action wants it; reading position is sent. |
+| **Preset: Default (Ask)** | Every value goes back to the one it ships with: each kind is asked for the first time an action wants it; reading position and the text around what you tap are sent. |
 | **Preset: Allow everything** | Every kind goes without a question, book text included (it raises token costs). |
 | **Preset: Never send anything extra** | Nothing but your question, the selected text and the book's title and author; reading position off too. Actions that need more are refused until you allow it. |
 
@@ -173,7 +176,6 @@ Text extraction sends actual book or document content to the AI, enabling featur
 - **Max Pages (PDF, DJVU, CBZ…)**: the most pages to extract from page-based formats (100 to 5,000; default 2,000).
 - **Don't warn about truncated extractions**: when unchecked (the default), a blocking warning appears before sending a request whose extracted text was cut to fit the character limit. It shows the coverage (for example "covers 0%–85% of the document") so you know how much of the document was included, and offers Cancel or Continue Anyway. This setting is the way to turn it off.
 - **Don't warn about large extractions**: when unchecked (the default), a warning appears before sending a request with over 500K characters (~125K tokens) of extracted text, and below that size when the text likely exceeds the current model's known context window. Most models except Gemini will struggle at this size. The warning offers Cancel or Continue; this setting is the way to turn it off.
-- **Delete Book Artifacts**: deletes every saved artifact of the open book: the X-Ray with its archived versions and checkpoints, X-Ray (Simple), Recap, Summary, Analysis, About, Analyze Notes, Key Arguments, Counterarguments, Discussion Questions, Quiz, Insights, Reading Guide, AI Wiki entries and the rest. Chats, notebook, pinned items and generated images are kept. It asks first, cannot be undone, and needs the book to be open. To delete just one artifact, use the delete button in the artifact viewer instead (see [Artifacts and Caching](Artifacts-and-Caching)).
 
 ### Background Features
 
