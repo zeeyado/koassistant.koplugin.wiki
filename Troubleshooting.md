@@ -4,7 +4,7 @@ What to check when something does not work, in the order people usually need it:
 
 ## Features not working or empty data
 
-If Analyze Notes, Connect (With Notes), X-Ray or Recap seem to ignore your reading data: **every kind of reading data is asked for the first time an action wants it, and a kind set to Never is left out.** Check what you answered (Book Settings → Privacy for the book) and **Settings → Privacy & Data** for all books.
+If Analyze Notes, Connect (With Notes), X-Ray or Recap seem to ignore your reading data: **every kind of reading data is asked for the first time an action wants it, and a kind set to Never is left out.** Check what you answered (Book Settings → Privacy & Data for the book) and **Settings → Privacy & Data** for all books.
 
 | Feature not working | Enable this setting |
 |---|---|
@@ -20,11 +20,11 @@ If Analyze Notes, Connect (With Notes), X-Ray or Recap seem to ignore your readi
 | A custom action with `{notebook}` stays empty | Notebook allowed, and the action's own "Allow notebook use" flag |
 | A custom action with `{book_text}` stays empty | Book text allowed, and the action's own "Allow text extraction" flag |
 
-**Why:** personal data (highlights, annotation notes, notebook, book text) is not shared with AI providers unasked: each kind is on Ask, the first action that wants it asks, and "Not for this book" in that question sets the book's value to Never. Book text, highlights, annotation notes, the notebook and the text around what you tap can each be set for one book in **Book Settings → Privacy**, and a book's Never wins over the value here, even for a trusted provider. The whole model is on [Privacy and Data](Privacy-and-Data).
+**Why:** personal data (highlights, annotation notes, notebook, book text) is not shared with AI providers unasked: each kind is on Ask, the first action that wants it asks, and "Not for this book" in that question sets the book's value to Never. Book text, highlights, annotation notes, the notebook and the text around what you tap can each be set for one book in **Book Settings → Privacy & Data**, and a book's Never wins over the value here, even for a trusted provider. The whole model is on [Privacy and Data](Privacy-and-Data).
 
 Actions that use document text still work without it: they do not fail, the AI is told to use its training knowledge and to be honest about what it does not recognize. For well-known books that often gives reasonable results; for obscure works or papers, allow the book's text. With book text allowed and a provider and model that support tool calls, Explain in Context and Analyze in Context can search the book for the passages they need (**Smart retrieval** in their source popup) instead of sending a full extraction; see [Reasoning, Web Search and Book Tools](Reasoning-Web-Search-and-Book-Tools).
 
-**Quick fix:** **Settings → Privacy & Data → Preset: Allow everything** sends every kind without a question, book text included; **Preset: Default (Ask)** brings the questions back.
+**Quick fix:** in **Settings → Privacy & Data → Preset**, **Allow everything** sends every kind without a question, book text included; **Default (Ask)** brings the questions back.
 
 **See what an action needs:** **Settings → Display Settings → Emoji → Emoji Data Access Indicators** adds a suffix to each action's name showing what it accesses (📄 🔖 📝 📓 📚 📊 🌐; the legend is on [Privacy and Data](Privacy-and-Data#seeing-what-an-action-uses)). It needs an emoji font, below.
 
@@ -32,7 +32,7 @@ Actions that use document text still work without it: they do not fail, the AI i
 
 If Recap, Explain in Context, Analyze in Context or a custom action with `{book_text}` or `{full_document}` return empty or generic answers based only on the title (X-Ray is refused without it; X-Ray (Simple) is the alternative):
 
-**Book text is asked for the first time an action wants it.** If you answered "Not for this book", the book's value is Never: Book Settings → Privacy → Book text sets it back to Follow all books or Allow. For all books:
+**Book text is asked for the first time an action wants it.** If you answered "Not for this book", the book's value is Never: Book Settings → Privacy & Data → Book text sets it back to Follow global or Allow. For all books:
 
 1. Open **Settings → Privacy & Data → Text Extraction**.
 2. Set **Book text** to Ask (the question comes back) or Allow (no question).
@@ -84,7 +84,7 @@ Once any provider has a key, the provider pickers (inside the **Settings → Mod
 ## No response or a timeout
 
 1. Check the internet connection.
-2. Read the error: a provider's refusal names the provider and the model, and when the cause is a known one (a rate limit, an account out of credits, a request too large for the model) one tip says what to do. **Settings → Advanced → Console Debug** also writes the provider's own error text to `crash.log`.
+2. Read the error: a provider's refusal names the provider and the model, and when the cause is a known one (a rate limit, an account out of credits, a request too large for the model) one tip says what to do. An error stays on screen until you tap it (cancelling a request is the one brief message); a rate limit, an overloaded model or an account out of credits comes with a **Try again** button where a retry makes sense. **Settings → Advanced → Console Debug** also writes the provider's own error text to `crash.log`.
 3. Try **Settings → Advanced → Test Connection**.
 4. Be patient with very long requests: the plugin waits up to 15 minutes for the provider to send something, so a big X-Ray or a full-document run on a slow model is not cut off early.
 5. If the provider stopped the answer for a reason of its own (a content filter, a recitation block, a refusal), the reply says so by name instead of reporting a broken response; a partial answer is kept and marked as cut short, never saved as complete. For Gemini, see **Settings → Advanced → Provider Settings → Gemini Content Filter**.
@@ -116,7 +116,7 @@ After a problematic update, or for a fresh start: **Settings → Backup & Reset 
 - **Action problems?** **Quick: Actions only** resets every action setting, keeps everything else.
 - **Strange behaviour after an update?** **Quick: Settings only** is the safest first step.
 - **Many things broken?** **Quick: Fresh start** resets everything except API keys, languages, gesture registrations and chats, and the setup wizard runs again the next time KOAssistant starts.
-- **Want to redo language, gestures or emoji?** **Re-run Setup Wizard**.
+- **Want to redo the provider, privacy, language, icons or gestures?** **Settings → Setup Wizard** lists each topic with its state; a tap re-runs that step.
 - **Exact control?** **Custom reset...** lists what to reset.
 
 A long press on any reset row shows exactly what it resets and keeps. The options are described on [Backups and Updates](Backups-and-Updates#reset-settings).
