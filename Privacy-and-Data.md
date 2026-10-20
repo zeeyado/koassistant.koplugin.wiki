@@ -74,7 +74,7 @@ Automatic X-Ray and checkpoint builds have no moment to ask while you read, so t
 |--------|--------------|
 | **Default (Ask)** | Every value goes back to the one it ships with, the trusted providers' column included: each kind is asked for the first time an action wants it; reading position and the text around what you tap are sent. |
 | **Allow everything** | Every kind goes without a question, book text included (it raises token costs). |
-| **Block everything** | Nothing but your question, the selected text and the book info (with the enabled system content and a book's Background, which no preset touches); reading position goes off too, so spoiler protection no longer knows where you are. Actions that need more are refused until you allow it. |
+| **Block everything** | Every kind set to Never: only your question, the selected text and the book info go (and the behavior, domain and Background texts, which no preset touches); reading position goes off too, so spoiler protection no longer knows where you are. Actions that need more are refused until you allow it. |
 
 A preset sets the values for all books (Default (Ask) the trusted providers' column as well). The trusted providers list, each book's own values, Book info and the scan folders stay as they are: under Allow everything and Block everything a trusted provider keeps its own column, and a book with its own Allow still sends that kind.
 
@@ -239,7 +239,7 @@ Built-in actions that cannot work without a kind of data check before anything i
 
 The check follows the same rules as the extraction: a trusted provider is judged by its own column, a book's Never fails it, and for a book that isn't open it reads that book's own values.
 
-With **Book info** at None (for all books, for the book, through the Quick Answer preset's **Leave Book Info Out** in a Quick chat, or for one chat with the gear menu's **Send book info** off), a book action that answers from what the AI knows about the book (About, About Author, Find Similar, Historical Context, Related Thinkers, Reviews, Suggest from Library, X-Ray (Simple)) stops the same way: it cannot work without the title, and the message says where None is set.
+With **Book info** at None (for all books, for the book, or for one chat with the gear menu's **Send book info** off; the Quick preset's **Leave Book Info Out** reaches none of these actions, since they do not take Quick), a book action that answers from what the AI knows about the book (About, About Author, Find Similar, Historical Context, Related Thinkers, Reviews, Suggest from Library, X-Ray (Simple)) stops the same way: it cannot work without the title, and the message says where None is set.
 
 ### Highlights, Recap and X-Ray
 
