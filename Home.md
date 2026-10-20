@@ -2,7 +2,7 @@
 
 The reference for [KOAssistant](https://github.com/zeeyado/koassistant.koplugin#readme), the AI assistant plugin for KOReader. Every feature, option and menu path is described here; the README is the short overview and the place to start.
 
-This wiki documents KOAssistant <!-- koa-version -->v0.24.0<!-- /koa-version -->. The release you run may lack a few of the newest items; the [release notes](https://github.com/zeeyado/koassistant.koplugin/releases) say what each version added. The pages are kept in the repository's `wiki/` folder and published at every release.
+This wiki documents KOAssistant <!-- koa-version -->v0.24.1<!-- /koa-version -->. The release you run may lack a few of the newest items; the [release notes](https://github.com/zeeyado/koassistant.koplugin/releases) say what each version added. The pages are kept in the repository's `wiki/` folder and published at every release.
 
 ## Start here
 
