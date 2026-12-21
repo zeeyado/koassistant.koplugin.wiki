@@ -39,7 +39,7 @@ With **AI knowledge only** as the source, an action that normally runs without w
 
 > **Book text:** Settings → Privacy & Data → Text Extraction → Book text, Ask by default (the question names the amount, to avoid unexpected token costs), Allow to skip the question, Never to refuse.
 
-Highlight actions use text extraction too: **Explain in Context** and **Analyze in Context** send the document text through their source popup (`{document_context_section}`: the full text, a section, the summary or the passages smart retrieval finds, as you pick) to understand your passage within the work. See [Contexts and Chat](Contexts-and-Chat#source-selection).
+Highlight actions use text extraction too: **Explain in Context** and **Analyze in Context** send the document text through their source popup (`{document_context_section}`: the full text, a section, the summary or the passages smart retrieval finds, as you pick) to understand your passage within the work. Tapped in the highlight menu, where there is no popup, they send the book's text up to your reading position unless they search the book; Thematic Connection does the same. See [Contexts and Chat](Contexts-and-Chat#source-selection).
 
 ## Where to find them
 
@@ -51,7 +51,7 @@ You can add any of them to Quick Actions, the file browser or a gesture: see [Ac
 
 ## Recap
 
-A "Previously on..." refresher to help you get back into a book after time away: the situation so far, recent events (in the most detail), the active threads, and the moment where you stopped. It adapts to the content: a "Previously on..." narrative for fiction, a "Where we left off..." refresher for non-fiction, a "Research progress so far..." refresher for academic papers. Deep into a book it first walks the whole arc so far in brief, then gives the recent stretch the detail. When highlights are shared it weaves in what you found notable; it reads your highlights, never your notes ([Privacy and Data](Privacy-and-Data)). A fresh Recap also tells the AI how long ago you last read the book (for example "Last read: 3 days ago"), from KOReader's reading statistics; nothing is sent when the statistics have no record of the book or when Reading position is off.
+A "Previously on..." refresher to help you get back into a book after time away: the situation so far, recent events (in the most detail), the active threads, and the moment where you stopped. It adapts to the content: a "Previously on..." narrative for fiction, a "Where we left off..." refresher for non-fiction, a "Research progress so far..." refresher for academic papers. Deep into a book it first walks the whole arc so far in brief, then gives the recent stretch the detail. When highlights are shared it weaves in what you found notable; it reads your highlights, never your notes ([Privacy and Data](Privacy-and-Data)), and under spoiler protection only the ones up to the page you are on ([Spoiler Protection](Spoiler-Protection#your-highlights-and-notes)). A fresh Recap also tells the AI how long ago you last read the book (for example "Last read: 3 days ago"), from KOReader's reading statistics; nothing is sent when the statistics have no record of the book or when Reading position is off.
 
 Recap works with source selection: choose between extracted text (recommended, with incremental updates as you read) or AI knowledge only.
 
@@ -70,6 +70,7 @@ A comprehensive summary that keeps the key details, arguments and structure and 
 
 - It requires the book's text: it asks the first time, is refused when the text is set to Never, and its other sources are grayed out.
 - It can target a section. When another action is scoped to that section and uses the summary, the section summary is used.
+- A summary of a section, or of the part you have read so far, is asked to stay clearly shorter than that text: a short paragraph for a page or two, a few paragraphs (about a tenth of the length) for a chapter. It keeps the main points and the argument and leaves out examples and side details. The summary of a whole work is the detailed one, since other actions read it in place of the book.
 - For documents you'll query several times, generate the summary early.
 - Custom actions read it with `{summary_cache_section}` ([Template Variables](Template-Variables)).
 
@@ -93,7 +94,7 @@ For a paper in research mode, About writes a research overview instead: see [Res
 
 ## Analyze Notes
 
-Looks at you as a reader, through your highlights and notes, rather than summarizing the work: the kinds of passages that catch your attention, the threads you seem to be tracking and connections between highlights you may not have noticed, what your notes reveal about how your thinking is evolving, the questions you seem to be asking, and suggestions (parts to revisit, themes to watch for, connections to other works). It is asked not to reveal anything beyond your reading position.
+Looks at you as a reader, through your highlights and notes, rather than summarizing the work: the kinds of passages that catch your attention, the threads you seem to be tracking and connections between highlights you may not have noticed, what your notes reveal about how your thinking is evolving, the questions you seem to be asking, and suggestions (parts to revisit, themes to watch for, connections to other works). It is asked not to reveal anything beyond your reading position, and while spoiler protection is on, a run up to your position sends only the highlights and notes from the pages up to the one you are on; the complete run sends them all ([Spoiler Protection](Spoiler-Protection#your-highlights-and-notes)).
 
 - It needs your highlights: it asks the first time and is refused when Highlights is set to Never (Never for highlights is Never for notes too). With highlights only, it works from the highlighted passages; your notes reach it when annotation notes are allowed.
 - When the notebook is allowed it also reads the book's notebook. When the book has a Document Summary and the book's text is allowed, it sends the summary too, so the AI knows what your notes are about.
@@ -128,6 +129,9 @@ An interactive comprehension quiz, one question at a time:
 - **Short answer:** tap **Show Answer** for a model answer and its key points, then grade yourself with **Got it right** or **Missed it**.
 - **Discussion:** tap **Show Key Points** for what a good answer should cover, then grade yourself.
 
+<a href="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/quiz-scope-popup.png"><img src="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/quiz-scope-popup.png" width="360" alt="The Quiz popup in the middle of a chapter: the scope, then the source"></a><br>
+<sub>KOAssistant 0.26.0</sub>
+
 Questions come grouped by type, multiple choice first. The bottom row moves between them (**‹ Prev**, **Next ›**, the question number to jump to any question, **Close**), and **Finish** on the last question shows your score, overall and per type, with **Copy**, **Export**, **Notebook** (adds the results to the book's notebook) and **Review All**. The quiz is written in your response language even when the book is in another one. Its answer is not streamed onto the screen, so nothing gives the answers away while it arrives, and a notification says so when the AI returns a different number of questions than you asked for. If the answer can't be read as a quiz, the raw response is shown instead.
 
 Run it from Quick Actions: its popup offers the usual scopes and sources (full document or a section; full text, summary or AI knowledge) plus two quiz-only scopes, **Current chapter** and **Current chapter so far**, resolved at the same chapter level as the [chapter-end quiz](#chapter-quiz). **Current chapter so far** shows only when you are partway through a chapter, and while spoiler protection is on, mid-chapter it replaces **Current chapter**. The result is saved as an artifact: tap Quiz again to view it (**Continue / Review** where you left off, or **Take Again**) or to start a **New Quiz…**.
@@ -139,6 +143,9 @@ Question count, difficulty and the question types come from the [chapter quiz se
 KOAssistant can offer a quiz when you finish a chapter. It is off by default: turn on **Settings → Reading & Library → Chapter Quiz → Quiz on Chapter End** (the submenu row reads "Chapter Quiz: On" or "Chapter Quiz: Off"). It needs a book with a table of contents.
 
 When you turn the page out of a chapter into the next one, a popup says "End of: *chapter*. Would you like a comprehension quiz?" with **Quiz**, **Skip**, **Not for this book** (turns chapter quizzes off for this book) and **Quiz settings…** (this book's quiz settings, after which the offer comes back). The quiz covers that chapter's own pages (their text is sent when the book's text is allowed; the first time, it asks). If you read through several chapters, the newest offer replaces the previous one.
+
+<a href="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/chapter-quiz-offer.png"><img src="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/chapter-quiz-offer.png" width="360" alt="At a chapter's end: Quiz, Skip, Not for this book and Quiz settings…"></a><br>
+<sub>KOAssistant 0.26.0</sub>
 
 No offer comes:
 

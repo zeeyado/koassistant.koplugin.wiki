@@ -4,7 +4,7 @@ What to check when something does not work, in the order people usually need it:
 
 ## Features not working or empty data
 
-If Analyze Notes, Connect (With Notes), X-Ray or Recap seem to ignore your reading data: **highlights, notes, the notebook and the book's text are each asked for the first time an action wants them, and a kind set to Never is left out.** Check what you answered (Book Settings → Privacy & Data for the book) and **Settings → Privacy & Data** for all books (**What trusted providers may use** there, for a trusted provider); a refusal names which of the three it comes from. After an update from an earlier version every sharing switch starts on Ask, the ones that were on included ([Privacy and Data](Privacy-and-Data#upgrading-from-an-earlier-version)).
+If Analyze Notes, Connect (With Notes), X-Ray or Recap seem to ignore your reading data: **highlights, notes, the notebook and the book's text are each asked for the first time an action wants them, and a kind set to Never is left out.** Check what you answered (Book Settings → Privacy & Data for the book) and **Settings → Privacy & Data** for all books (**What trusted providers may use** there, for a trusted provider); a refusal names which of the three it comes from. A highlight or note from a page after the one you are on is also left out while spoiler protection is on, and a notice says so ([Spoiler Protection](Spoiler-Protection#your-highlights-and-notes)). After an update from an earlier version every sharing switch starts on Ask, the ones that were on included ([Privacy and Data](Privacy-and-Data#upgrading-from-an-earlier-version)).
 
 | Feature not working | What to check |
 |---|---|
@@ -26,13 +26,16 @@ Actions that use document text still work without it: they do not fail, the AI i
 
 **Quick fix:** in **Settings → Privacy & Data → Preset**, **Allow everything** sends every kind without a question, book text included; **Default (Ask)** brings the questions back. A preset leaves each book's own values alone, so a book set to Never stays that way.
 
-**See what an action needs:** **Settings → Display Settings → Emoji → Emoji Data Access Indicators** adds a suffix to each action's name showing what it accesses (📄 🔖 📝 📓 📚 📊 🌐; the legend is on [Privacy and Data](Privacy-and-Data#seeing-what-an-action-uses)). It needs an emoji font, below.
+**See what an action needs:** **Settings → Display Settings → Emoji → Emoji Action Indicators** adds marks to each action's name showing what a tap on it will use (📄 🔍 🔖 📝 📓 📚 📊 🌐 ⚡; a kind set to Never carries no mark; the legend is on [Privacy and Data](Privacy-and-Data#seeing-what-an-action-uses)). It needs an emoji font, below.
 
 ## Text extraction not working
 
 If Recap, Explain in Context, Analyze in Context or a custom action with `{book_text}` or `{full_document}` return empty or generic answers based only on the title (X-Ray is refused without it; X-Ray (Simple) is the alternative):
 
 **Book text is asked for the first time an action wants it.** If you answered "Not for this book", the book's value is Never: Book Settings → Privacy & Data → Book text sets it back to Follow global or Allow. For all books:
+
+<a href="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/troubleshooting-privacy-table.png"><img src="https://raw.githubusercontent.com/zeeyado/koassistant.koplugin/main/screenshots/wiki/troubleshooting-privacy-table.png" width="360" alt="Privacy & Data, page 2: Text Extraction, with book text on Ask"></a><br>
+<sub>KOAssistant 0.26.0</sub>
 
 1. Open **Settings → Privacy & Data → Text Extraction**.
 2. Set **Book text** to Ask (the question comes back) or Allow (no question).
@@ -48,7 +51,7 @@ Why it asks: extraction sends the book's content to the provider, raises token u
 
 ## Emoji font setup
 
-Emoji icons in the plugin's menus and buttons (Emoji Menu Icons, Emoji Data Access Indicators) need an emoji font installed in KOReader, which ships none. The icons work in menus, the action manager, the X-Ray browser and chat-window buttons. The Markdown chat view needs no install: it draws emoji with the plugin's bundled copy of the same font. Plain Text windows, and the Minimal Popup when your View Mode is Plain Text, use KOReader's interface fonts, so they show emoji only once the font is installed.
+Emoji icons in the plugin's menus and buttons (Emoji Menu Icons, Emoji Action Indicators) need an emoji font installed in KOReader, which ships none. The icons work in menus, the action manager, the X-Ray browser and chat-window buttons. The Markdown chat view needs no install: it draws emoji with the plugin's bundled copy of the same font. Plain Text windows, and the Minimal Popup when your View Mode is Plain Text, use KOReader's interface fonts, so they show emoji only once the font is installed.
 
 **The short route:** **Settings → Display Settings → Emoji → Emoji Font** installs the bundled Noto Emoji font into KOReader's fonts folder, enables it as a UI fallback font and asks for a restart; after the restart the same row shows a display test whose **Yes, enable** turns the icons on (with the icons already on, its buttons read **Yes, looks good** and **No, reinstall the font**, which copies the font again). The row's label says where you are (Not Installed, Restart KOReader, Installed). The Setup Wizard's Icons step (**Settings → Setup Wizard**) runs the same install and test. If the icons are on and no emoji font is there, the plugin offers the install once when it starts. The steps below are the same thing by hand.
 
@@ -65,7 +68,7 @@ On Android, KOReader's **Enable system fonts** does not help here: the only emoj
 
 **Step 2, enable it as a UI fallback font.** Installing the file is not enough: from any screen, open KOReader's gear menu → **Device** → **Additional UI fallback fonts**, check **Noto Emoji**, and restart when asked.
 
-**Step 3, enable the icons in KOAssistant:** **Settings → Display Settings → Emoji → Emoji Menu Icons** and, if you want them, **Emoji Data Access Indicators**.
+**Step 3, enable the icons in KOAssistant:** **Settings → Display Settings → Emoji → Emoji Menu Icons** and, if you want them, **Emoji Action Indicators**.
 
 Platform notes: Android, Kobo and PocketBook: copy the file, enable it as a fallback. Kindle has limited emoji support; some glyphs may stay question marks even with the font installed, and if results are poor, turn the emoji options off.
 
@@ -107,7 +110,7 @@ Some Android e-readers put the processor to sleep a few seconds after the last t
 These can still stop until you touch the screen:
 
 - **KOReader's start.** KOReader draws nothing while it starts, so a start that takes longer than those few seconds goes on only when the device wakes. Every plugin adds a little to the start.
-- **Work in the background.** X-Ray updates while you read, checkpoint builds and AI merges go on at each page turn.
+- **Work in the background.** X-Ray updates while you read, checkpoint builds, AI merges and a picture sent to the background ([Background tasks](Chat-Windows#background-tasks)) go on at each page turn.
 - **Work that holds the screen still.** A backup or a restore, an update's install, an index rebuild and Ollama's **Refresh installed models** show nothing moving while they run.
 
 What helps is a touch: tap the screen once when a start or a wait seems stuck. KOReader's own **Keep screen on** (gear menu → Screen → Screen timeout) does not stop this sleep: on the Boox where it was tried, starts stayed as slow with it, while touching the screen during a start cut it from 30 seconds or more to about 10. A start that finishes within those few seconds is never interrupted, which is why the same device starts in 3 seconds one time and in a minute the next. Your device may have a power-saving option of its own for the app. The background is in [issue #126](https://github.com/zeeyado/koassistant.koplugin/issues/126).
@@ -126,10 +129,17 @@ Check the auto-save rows under **Settings → Chat & Export Settings**, or save 
 
 ## Bypass or highlight menu actions do not appear
 
-KOReader's own text selection settings can get in the way. In a book, open KOReader's gear menu → Taps and gestures → Long-press on text:
+KOReader's own text selection settings decide what a long-press does while no bypass is on. In a book, open KOReader's gear menu → Taps and gestures → Long-press on text:
 
-- **Dictionary on single word selection** must be on for dictionary bypass to work; off, a single word is handled like a longer selection (highlight bypass when that is on, otherwise the highlight menu).
-- The long-press action chosen below it must be **Ask with popup dialog** for the highlight menu actions and highlight bypass to work; with any other choice KOReader skips its highlight menu and KOAssistant's actions with it; holding the press a moment longer still opens the menu.
+- The long-press action must be **Ask with popup dialog** (the default) for KOReader's highlight menu, and KOAssistant's actions in it, to open. With any other choice KOReader does that instead (Highlight, Translate and so on); holding the press a moment longer still opens the menu.
+- **Dictionary on single word selection**, turned off, makes a held word selected text, so it gets the long-press action too.
+- **Do nothing** turns long-presses on text off altogether.
+
+A bypass does not depend on these. While Highlight Bypass, Dictionary Bypass or **Short Selections as a Word** is on, it takes its touch whatever KOReader's long-press action is, and when you turn it off KOReader does its own thing again. KOAssistant changes none of KOReader's settings for it. The one exception is **Do nothing**: no long-press starts a selection then, so there is nothing to take over. Turn a bypass on under it and a notice says so and offers to set the action to Ask with popup dialog (**Change It**; **Leave It** keeps KOReader as it is). Until then the bypass's Quick Settings tile reads **ON (not running)**.
+
+## I cannot find a setting
+
+**Settings → Search Settings**: type a word of the setting's name ("anki", "bypass", "streaming"). The results say where each row is; **Open** takes you there, and **Walk me there** shows the way step by step. It is KOReader's own menu search: in KOAssistant's own Settings window (the one **More Settings…** in the Quick Settings panel and the Settings gesture open) it covers KOAssistant's rows alone; opened from KOReader's Tools menu it covers KOReader's own menus too, as KOReader's **Menu search** does (which finds KOAssistant's rows as well). Every row is also listed on the [Settings Reference](Settings-Reference).
 
 ## Settings reset
 
@@ -139,7 +149,7 @@ After a problematic update, or for a fresh start: **Settings → Backup & Reset 
 - **Action problems?** **Quick: Actions only** resets every action setting, keeps everything else.
 - **Strange behaviour after an update?** **Quick: Settings only** is the safest first step. After a manual update, restart KOReader and see [Manual update](Backups-and-Updates#manual-update): a clean install rules out files left from an older version.
 - **Many things broken?** **Quick: Fresh start** resets everything except your API keys and subscription sign-in, languages, gesture registrations and chats. It then offers the Setup Wizard's welcome chain; **Later** leaves it to **Run everything** in **Settings → Setup Wizard**.
-- **Want to redo the provider, privacy, language, icons, button marks or gestures?** **Settings → Setup Wizard** lists each topic with its state; a tap re-runs that step.
+- **Want to redo the provider, privacy, language, icons, button marks, text selection or gestures?** **Settings → Setup Wizard** lists each topic with its state; a tap re-runs that step.
 - **Exact control?** **Custom reset...** lists what to reset.
 
 A long press on any reset row shows exactly what it resets and keeps. The options are described on [Backups and Updates](Backups-and-Updates#reset-settings).
